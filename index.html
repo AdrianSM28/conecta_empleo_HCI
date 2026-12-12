@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Prototipo HCI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior global (30% Secundario) -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">☰</span>
+        <span class="brand__name">Conecta Empleo</span>
+      </div>
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Buscar puestos, empresas o habilidades..."
+          aria-label="Buscar puestos, empresas o habilidades"
+        />
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <span class="user-badge" id="currentUserBadge">Perfil: Camila Torres (Estudiante)</span>
+    </div>
+  </header>
+
+  <!-- Selector de pantallas / segmentos -->
+  <nav class="screen-switcher" aria-label="Navegación entre pantallas del prototipo">
+    <button class="switch-btn active" data-target="screen-1" data-user="Camila Torres (Estudiante)">
+      Pantalla 1: Estudiantes y Recién Egresados
+    </button>
+    <button class="switch-btn" data-target="screen-2" data-user="Carlos Mendoza (Ing. Comercial)">
+      Pantalla 2: Profesionales y Transición
+    </button>
+    <button class="switch-btn" data-target="screen-3" data-user="Camila Torres (Modo Accesible)">
+      Pantalla 3: Accesibilidad y Movilidad
+    </button>
+  </nav>
+
+  <!-- Contenedor principal (60% Dominante) -->
+  <main class="container">
+    <!-- ==================== PANTALLA 1 ==================== -->
+    <section id="screen-1" class="screen active" aria-labelledby="title-screen-1">
+      <div class="screen-header">
+        <div>
+          <h1 id="title-screen-1">Explorar Vacantes y Ruta Formativa</h1>
+          <p class="subtitle">Recomendaciones transparentes según tu carrera y disponibilidad académica.</p>
+        </div>
+        <div class="subtabs">
+          <span class="subtab active">Explorar Vacantes</span>
+          <button class="subtab link-btn" data-go="screen-2">Habilidades y Cursos →</button>
+          <span class="subtab">Mis Postulaciones (<span id="savedCount">1</span>)</span>
+        </div>
+      </div>
+
+      <div class="chips-bar" role="group" aria-label="Filtros rápidos">
+        <button class="chip active" data-filter="all">Todas las vacantes</button>
+        <button class="chip" data-filter="practicas">Prácticas Pre/Profesionales</button>
+        <button class="chip" data-filter="sin-exp">Sin Experiencia</button>
+        <button class="chip" data-filter="hibrido">Híbrido / Remoto</button>
+      </div>
+
+      <div class="grid-two-col">
+        <!-- Columna izquierda: Lista de vacantes -->
+        <div class="cards-column" id="jobsContainer">
+          <article class="card job-card" data-tags="practicas sin-exp hibrido">
+            <div class="card-top">
+              <div>
+                <h2>Practicante de UX/UI Design - Banco Digital Perú</h2>
+                <p class="meta">Híbrido · San Isidro | <strong>S/ 1,500</strong></p>
+              </div>
+              <span class="badge-ia">94% afinidad IA</span>
+            </div>
+
+            <div class="ia-explain-box">
+              <div class="ia-explain-header">
+                <strong>¿Por qué te recomendamos esta vacante?</strong>
+                <button class="text-btn toggle-ia" type="button">Ocultar detalle</button>
+              </div>
+              <p class="ia-explain-body">
+                Coincide en un 94% con tu carrera (Ingeniería de Software), conocimientos base de prototipado y disponibilidad de 30 horas semanales.
+              </p>
+            </div>
+
+            <ul class="check-list">
+              <li>✔ Cumples 3/3 requisitos indispensables</li>
+              <li>✔ Horario flexible compatible con clases universitarias</li>
+            </ul>
+
+            <div class="card-actions">
+              <button class="btn btn-accent" data-go="screen-3" data-job="Practicante de UX/UI Design - Banco Digital Perú">
+                Ver detalle y Postular
+              </button>
+              <button class="btn btn-ghost dismiss-job" type="button">No es relevante</button>
+              <button class="btn btn-outline save-job" type="button">🔖 Guardar (Cierra 20 Dic)</button>
+            </div>
+          </article>
+
+          <article class="card job-card" data-tags="practicas hibrido">
+            <div class="card-top">
+              <div>
+                <h2>Practicante de Análisis Funcional - FinTech Andina</h2>
+                <p class="meta">Remoto · Lima | <strong>S/ 1,650</strong></p>
+              </div>
+              <span class="badge-ia">88% afinidad IA</span>
+            </div>
+
+            <ul class="check-list">
+              <li>✔ Cumples 3/3 requisitos indispensables</li>
+              <li>✔ Horario flexible para estudiantes de últimos ciclos</li>
+            </ul>
+
+            <div class="card-actions">
+              <button class="btn btn-accent" data-go="screen-3" data-job="Practicante de Análisis Funcional - FinTech Andina">
+                Ver detalle y Postular
+              </button>
+              <button class="btn btn-ghost dismiss-job" type="button">No es relevante</button>
+              <button class="btn btn-outline save-job" type="button">🔖 Guardar (Cierra 24 Dic)</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna derecha: Brecha de habilidades IA -->
+        <aside class="card sidebar-card" aria-label="Brecha de Habilidades con IA">
+          <h2>Brecha de Habilidades IA</h2>
+          <p class="muted">
+            Sugerencias de microcursos para aumentar tu compatibilidad en puestos de diseño y producto.
+          </p>
+
+          <div class="skill-item">
+            <div class="skill-row">
+              <strong>Figma Avanzado</strong>
+              <span class="status-ok">60% cubierto</span>
+            </div>
+            <div class="progress-bar"><span style="width: 60%"></span></div>
+            <button class="text-btn" data-go="screen-2">Ver curso →</button>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-row">
+              <strong>User Research Aplicado</strong>
+              <span class="status-warn">Falta</span>
+            </div>
+            <div class="progress-bar"><span style="width: 20%"></span></div>
+            <button class="text-btn" data-go="screen-2">Ver taller →</button>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-row">
+              <strong>Accesibilidad WCAG 2.1</strong>
+              <span class="status-warn">Falta</span>
+            </div>
+            <div class="progress-bar"><span style="width: 15%"></span></div>
+            <button class="text-btn" data-go="screen-3">Probar vista accesible →</button>
+          </div>
+
+          <button class="btn btn-accent full-width" data-go="screen-2">
+            Explorar ruta recomendada
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2 ==================== -->
+    <section id="screen-2" class="screen" aria-labelledby="title-screen-2">
+      <div class="screen-header">
+        <div>
+          <h1 id="title-screen-2">Transición de Sector y Comparador de Ofertas</h1>
+          <p class="subtitle">Evalúa roles transferibles y compara condiciones lado a lado con control sobre criterios de IA.</p>
+        </div>
+        <div class="subtabs">
+          <button class="subtab link-btn" data-go="screen-1">← Explorar Vacantes</button>
+          <span class="subtab active">Comparador</span>
+          <span class="subtab">Seguimiento (2)</span>
+        </div>
+      </div>
+
+      <!-- Explorador de transición con IA -->
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <h2>Explorador de Transición de Sector con IA</h2>
+            <p class="muted">Competencias transferibles detectadas desde gestión comercial hacia producto y operaciones.</p>
+          </div>
+          <button class="btn btn-outline" id="editCriteriaBtn" type="button">Editar criterios IA</button>
+        </div>
+
+        <div id="criteriaPanel" class="criteria-panel hidden">
+          <label><input type="checkbox" checked /> Priorizar modalidad híbrida o remota</label>
+          <label><input type="checkbox" checked /> Valorar experiencia en gestión de stakeholders</label>
+          <label><input type="checkbox" /> Mostrar solo puestos con remuneración mayor a S/ 7,000</label>
+        </div>
+
+        <div class="transition-grid">
+          <div class="mini-card">
+            <div class="skill-row">
+              <strong>Product Owner en Fintech</strong>
+              <span class="badge-ia">85% afinidad</span>
+            </div>
+            <div class="progress-bar"><span style="width: 85%"></span></div>
+            <p class="muted"><strong>¿Por qué?</strong> Tus habilidades de negociación y análisis de métricas se transfieren a metodologías ágiles.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="skill-row">
+              <strong>Consultor de Procesos en Salud</strong>
+              <span class="badge-ia">80% afinidad</span>
+            </div>
+            <div class="progress-bar"><span style="width: 80%"></span></div>
+            <p class="muted"><strong>¿Por qué?</strong> Experiencia previa en mejora operativa y coordinación de equipos multidisciplinarios.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla comparativa de oportunidades -->
+      <div class="card">
+        <h2>Comparador de Oportunidades</h2>
+        <p class="muted">Compara condiciones reales antes de iniciar tu postulación.</p>
+
+        <div class="table-wrapper">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Product Owner - Fintech Sur</th>
+                <th>Consultor de Procesos - SaludCorp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Remuneración</strong></td>
+                <td>S/ 7,500</td>
+                <td>S/ 6,800</td>
+              </tr>
+              <tr>
+                <td><strong>Modalidad</strong></td>
+                <td>Híbrido (2 días oficina)</td>
+                <td>Híbrido (3 días oficina)</td>
+              </tr>
+              <tr>
+                <td><strong>Ubicación</strong></td>
+                <td>San Isidro, Lima</td>
+                <td>Miraflores, Lima</td>
+              </tr>
+              <tr>
+                <td><strong>Beneficios</strong></td>
+                <td>EPS 100%, bono anual, capacitación</td>
+                <td>EPS 80%, horario escalonado</td>
+              </tr>
+              <tr>
+                <td><strong>Crecimiento</strong></td>
+                <td>Línea de carrera hacia Product Lead</td>
+                <td>Certificación Lean / Six Sigma cubierta</td>
+              </tr>
+              <tr>
+                <td><strong>Requisitos</strong></td>
+                <td>✔ Cumples 2/2 indispensables<br />✔ Metodologías ágiles</td>
+                <td>✔ Cumples 2/2 indispensables<br />✔ Gestión de indicadores</td>
+              </tr>
+              <tr>
+                <td><strong>Acción</strong></td>
+                <td>
+                  <button class="btn btn-accent" data-go="screen-3" data-job="Product Owner - Fintech Sur">
+                    Iniciar Postulación
+                  </button>
+                </td>
+                <td>
+                  <button class="btn btn-accent" data-go="screen-3" data-job="Consultor de Procesos - SaludCorp">
+                    Iniciar Postulación
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Estado del sistema visible -->
+      <div class="status-banner" role="status">
+        <span>✔ <strong>Seguimiento de Postulaciones:</strong> En revisión (2) · Entrevistas programadas (1) — Postulación registrada con éxito (ID #4829)</span>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3 ==================== -->
+    <section id="screen-3" class="screen" aria-labelledby="title-screen-3">
+      <div class="screen-header">
+        <div>
+          <h1 id="title-screen-3">Postulación Guiada y Accesible</h1>
+          <p class="subtitle">Flujo paso a paso con lectura clara, controles de tamaño, alto contraste y asistencia por voz.</p>
+        </div>
+
+        <!-- Barra de herramientas de accesibilidad -->
+        <div class="a11y-toolbar" role="region" aria-label="Herramientas de accesibilidad">
+          <div class="font-controls">
+            <span>Tamaño de texto:</span>
+            <button type="button" class="btn btn-outline small" id="fontDec" aria-label="Reducir texto">A-</button>
+            <button type="button" class="btn btn-outline small" id="fontReset" aria-label="Texto normal">A</button>
+            <button type="button" class="btn btn-outline small" id="fontInc" aria-label="Aumentar texto">A+</button>
+          </div>
+          <button type="button" class="btn btn-outline small" id="contrastToggle">Alto Contraste</button>
+          <button type="button" class="btn btn-accent small" id="voiceBtn">🔊 Asistente de Voz</button>
+        </div>
+      </div>
+
+      <!-- Indicador de pasos (Visibilidad del estado del sistema) -->
+      <ol class="stepper" aria-label="Pasos de postulación">
+        <li class="step active" id="step-ind-1">1. Datos Básicos</li>
+        <li class="step" id="step-ind-2">2. Requisitos</li>
+        <li class="step" id="step-ind-3">3. Confirmar Envío</li>
+      </ol>
+
+      <div class="voice-notice" id="voiceNotice" role="status">
+        🔊 Lectura de voz lista: "Hola Camila, confirma tus datos para postular al puesto seleccionado."
+      </div>
+
+      <div class="card form-card">
+        <h2 id="selectedJobTitle">Postulación: Practicante de UX/UI Design - Banco Digital Perú</h2>
+
+        <form id="applicationForm">
+          <!-- Paso 1 -->
+          <div class="form-step active" id="form-step-1">
+            <div class="form-group">
+              <label for="fullName">Nombres y Apellidos</label>
+              <input type="text" id="fullName" value="Camila Torres Mendoza" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono Celular</label>
+              <input type="tel" id="phone" value="987 654 321" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo Electrónico</label>
+              <input type="email" id="email" value="camila.torres@email.com" required />
+            </div>
+
+            <div class="info-callout">
+              <strong>¿Qué significa "Modalidad Híbrida"?</strong>
+              <p>Significa trabajar algunos días desde casa y otros en la oficina de la empresa.</p>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="form-step" id="form-step-2">
+            <div class="form-group">
+              <label for="availability">Disponibilidad horaria</label>
+              <select id="availability">
+                <option>Mañanas (8:00 a. m. - 1:00 p. m.)</option>
+                <option selected>Tardes (2:00 p. m. - 7:00 p. m.)</option>
+                <option>Horario flexible por turnos</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="accessibilityNeed">Ajustes de accesibilidad para entrevista (opcional)</label>
+              <input
+                type="text"
+                id="accessibilityNeed"
+                placeholder="Ej. Subtítulos en videollamada, tiempo adicional o acceso sin escaleras"
+              />
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="form-step" id="form-step-3">
+            <div class="info-callout">
+              <strong>Resumen listo para enviar</strong>
+              <p id="summaryText">Postulante: Camila Torres Mendoza · Correo: camila.torres@email.com</p>
+            </div>
+          </div>
+
+          <!-- Control de privacidad y datos -->
+          <div class="privacy-box">
+            <span>🔒 <strong>Control de tus datos:</strong> Tus datos solo serán visibles para esta vacante y puedes retirarlos cuando quieras.</span>
+          </div>
+
+          <!-- Botones de navegación -->
+          <div class="form-nav">
+            <button type="button" class="btn btn-outline" id="prevStepBtn" data-go="screen-1">
+              ← Regresar al listado
+            </button>
+            <button type="button" class="btn btn-ghost" id="saveDraftBtn">Guardar borrador</button>
+            <button type="button" class="btn btn-accent" id="nextStepBtn">
+              Siguiente: Revisar Requisitos →
+            </button>
+          </div>
+        </form>
+
+        <div id="feedbackMessage" class="feedback-toast hidden" role="alert"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
